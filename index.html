@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTOTYPE NEXT GEN | UNDETECTED SOFTWARE</title>
+    <style>
+        :root { --accent: #a020f0; --bg: #05000a; --panel: #110022; --text: #e0b0ff; }
+        
+        body { 
+            background: var(--bg); color: var(--text); 
+            font-family: 'Segoe UI', Consolas, sans-serif; 
+            cursor: crosshair; margin: 0; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; overflow-x: hidden; 
+        }
+
+        .main-container {
+            border: 2px solid var(--accent);
+            padding: 40px;
+            background: rgba(10, 0, 20, 0.95);
+            box-shadow: 0 0 50px rgba(160, 32, 240, 0.3);
+            border-radius: 12px;
+            width: 90%; max-width: 650px;
+            text-align: center; position: relative;
+        }
+
+        h1 { font-size: 2.5rem; letter-spacing: 8px; text-transform: uppercase; color: #fff; text-shadow: 0 0 20px var(--accent); }
+        
+        @keyframes jiggle {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            100% { transform: translate(0,0); }
+        }
+        .jiggle:hover { animation: jiggle 0.1s infinite; }
+
+        .discord-auth {
+            background: #5865F2; color: white;
+            padding: 15px 30px; border-radius: 5px;
+            text-decoration: none; font-weight: bold;
+            display: inline-block; margin-bottom: 30px;
+            transition: 0.3s; border: 1px solid transparent;
+        }
+        .discord-auth:hover { background: #4752c4; border-color: white; }
+
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 25px; }
+        
+        .card {
+            background: var(--panel); border: 1px solid #330066;
+            padding: 20px; border-radius: 8px; transition: 0.3s;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(160, 32, 240, 0.2); }
+        .card span { display: block; font-size: 0.9rem; color: #888; margin-bottom: 5px; }
+        .card b { font-size: 1.4rem; color: #fff; }
+
+        .buy-btn {
+            background: var(--accent); color: white; border: none;
+            padding: 8px; width: 100%; margin-top: 15px;
+            font-weight: bold; border-radius: 4px; cursor: crosshair;
+        }
+
+        /* Payment Overlay */
+        #psc-overlay {
+            display: none; position: absolute; top: 0; left: 0; 
+            width: 100%; height: 100%; background: #000;
+            border-radius: 12px; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 10;
+        }
+        input { 
+            background: #111; border: 1px solid var(--accent); 
+            color: #fff; padding: 12px; width: 280px; 
+            text-align: center; letter-spacing: 3px; font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1 class="jiggle">PROTOTYPE</h1>
+        
+        <a href="#" class="discord-auth">LOGIN WITH DISCORD</a>
+
+        <div class="description">
+            <p>Welcome to <b>Prototype Next Gen</b>. The most advanced undetected software.</p>
+            <p style="font-size: 0.85rem; color: #aaa;">Features: Aimbot, Silent Aim, Triggerbot, Skin Changer, ESP, Radar.</p>
+        </div>
+
+        <div class="price-grid">
+            <div class="card"><span>1 Day</span><b>0.50€</b><button class="buy-btn" onclick="openPSC('0.50')">PaySafeCard</button></div>
+            <div class="card"><span>7 Days</span><b>2.00€</b><button class="buy-btn" onclick="openPSC('2.00')">PaySafeCard</button></div>
+            <div class="card"><span>1 Month</span><b>5.00€</b><button class="buy-btn" onclick="openPSC('5.00')">PaySafeCard</button></div>
+            <div class="card"><span>Lifetime</span><b>50.00€</b><button class="buy-btn" onclick="openPSC('50.00')">PaySafeCard</button></div>
+        </div>
+
+        <div id="psc-overlay">
+            <h3>PaySafeCard Gateway</h3>
+            <p>Total Amount: <span id="amt-display" style="color:gold;"></span>€</p>
+            <input type="text" placeholder="0000-0000-0000-0000" id="psc-pin">
+            <button class="buy-btn" style="width: 300px; margin-top: 20px;" onclick="submitPSC()">REDEEM PIN</button>
+            <p style="font-size: 0.7rem; color: #555; margin-top: 15px;">Your access code will be sent to your Discord after verification.</p>
+            <button onclick="closePSC()" style="background:none; border:none; color:#a020f0; margin-top:20px; cursor:pointer;">Back to Shop</button>
+        </div>
+    </div>
+
+    <script>
+        function openPSC(price) {
+            document.getElementById('psc-overlay').style.display = 'flex';
+            document.getElementById('amt-display').innerText = price;
+        }
+        function closePSC() { document.getElementById('psc-overlay').style.display = 'none'; }
+        function submitPSC() {
+            const pin = document.getElementById('psc-pin').value;
+            if(pin.length < 10) { alert("Please enter a valid 16-digit PIN."); return; }
+            alert("Payment Pending! Our system is verifying the PaySafeCard PIN. You will receive your license key via Discord within 1-12 hours.");
+            closePSC();
+        }
+    </script>
+</body>
+</html>
